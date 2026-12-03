@@ -1147,3 +1147,84 @@ footer {
         transition-duration: 0.01ms !important;
     }
 }
+
+/* =========================================
+   FINAL LAYOUT AND SCROLL FIX
+========================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    width: 100%;
+    min-height: 100%;
+    overflow-x: hidden;
+    overflow-y: auto !important;
+    scroll-behavior: smooth;
+}
+
+body {
+    width: 100%;
+    min-height: 100vh;
+    height: auto !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    position: relative;
+}
+
+/* Keep the letter above the entire website */
+
+#letterOverlay {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    display: none;
+    overflow-y: auto;
+    overflow-x: hidden;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 20px;
+    -webkit-overflow-scrolling: touch;
+}
+
+#letterOverlay.active {
+    display: flex;
+}
+
+.letter-paper {
+    position: relative;
+    width: min(650px, 100%);
+    max-height: calc(100vh - 40px);
+    overflow-y: auto;
+    overflow-x: hidden;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    flex-shrink: 0;
+}
+
+/* Make sure buttons can receive clicks */
+
+#letterButton,
+#closeLetter,
+#cakeButton {
+    position: relative;
+    z-index: 10;
+    pointer-events: auto;
+}
+
+/* Prevent horizontal overflow */
+
+img {
+    max-width: 100%;
+}
+
+@media (max-width: 600px) {
+    #letterOverlay {
+        padding: 12px;
+    }
+
+    .letter-paper {
+        max-height: calc(100dvh - 24px);
+    }
+}
