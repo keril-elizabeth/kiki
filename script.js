@@ -1,6 +1,6 @@
 /* =========================================
    ABHA'S 20TH BIRTHDAY WEBSITE
-   JAVASCRIPT - PART 1
+   FINAL JAVASCRIPT
 ========================================= */
 
 
@@ -25,14 +25,8 @@ if (customCursor) {
 const decorationsContainer = document.getElementById("decorations");
 
 const decorationEmojis = [
-    "💗",
-    "🎀",
-    "💋",
-    "✨",
-    "💕",
-    "🌹",
-    "🍓",
-    "♡"
+    "💗", "🎀", "💋", "✨",
+    "💕", "🌹", "🍓", "♡"
 ];
 
 function createFloatingDecoration() {
@@ -75,43 +69,16 @@ if (decorationsContainer) {
 
 
 /* =========================================
-   SURPRISE BUTTON
-========================================= */
-
-const surpriseButton = document.getElementById("surpriseButton");
-const surpriseSection = document.getElementById("surpriseSection");
-
-if (surpriseButton && surpriseSection) {
-    surpriseButton.addEventListener("click", () => {
-
-        surpriseSection.classList.remove("hidden");
-
-        surpriseSection.scrollIntoView({
-            behavior: "smooth",
-            block: "center"
-        });
-
-        createCelebration();
-    });
-}
-
-
-/* =========================================
    CELEBRATION EFFECT
 ========================================= */
 
 function createCelebration() {
     const celebrationEmojis = [
-        "💗",
-        "🎀",
-        "✨",
-        "💕",
-        "🌹",
-        "💋"
+        "💗", "🎀", "✨",
+        "💕", "🌹", "💋"
     ];
 
     for (let i = 0; i < 25; i++) {
-
         const particle = document.createElement("span");
 
         particle.textContent =
@@ -125,7 +92,7 @@ function createCelebration() {
         particle.style.fontSize =
             (18 + Math.random() * 18) + "px";
 
-        particle.style.zIndex = "999";
+        particle.style.zIndex = "9999";
         particle.style.pointerEvents = "none";
 
         particle.style.transition =
@@ -148,6 +115,27 @@ function createCelebration() {
 
 
 /* =========================================
+   SURPRISE BUTTON
+========================================= */
+
+const surpriseButton = document.getElementById("surpriseButton");
+const surpriseSection = document.getElementById("surpriseSection");
+
+if (surpriseButton && surpriseSection) {
+    surpriseButton.addEventListener("click", () => {
+        surpriseSection.classList.remove("hidden");
+
+        surpriseSection.scrollIntoView({
+            behavior: "smooth",
+            block: "center"
+        });
+
+        createCelebration();
+    });
+}
+
+
+/* =========================================
    LETTER POPUP
 ========================================= */
 
@@ -155,23 +143,43 @@ const letterButton = document.getElementById("letterButton");
 const letterOverlay = document.getElementById("letterOverlay");
 const closeLetter = document.getElementById("closeLetter");
 
+let previousBodyOverflow = "";
+
 function openLetter() {
     if (!letterOverlay) return;
 
+    previousBodyOverflow = document.body.style.overflow;
+
     letterOverlay.classList.add("active");
+    letterOverlay.setAttribute("aria-hidden", "false");
 
     document.body.style.overflow = "hidden";
+
+    const letterWindow = letterOverlay.querySelector(".letter-window");
+
+    if (letterWindow) {
+        letterWindow.scrollTop = 0;
+    }
+
+    if (closeLetter) {
+        closeLetter.focus();
+    }
 }
 
 function closeLetterPopup() {
     if (!letterOverlay) return;
 
     letterOverlay.classList.remove("active");
+    letterOverlay.setAttribute("aria-hidden", "true");
 
-    document.body.style.overflow = "";
+    document.body.style.overflow = previousBodyOverflow;
+
+    if (letterButton) {
+        letterButton.focus();
+    }
 }
 
-if (letterButton) {
+if (letterButton && letterOverlay) {
     letterButton.addEventListener("click", openLetter);
 }
 
@@ -180,23 +188,17 @@ if (closeLetter) {
 }
 
 if (letterOverlay) {
-
     letterOverlay.addEventListener("click", (event) => {
-
         if (event.target === letterOverlay) {
             closeLetterPopup();
         }
-
     });
-
 }
 
 document.addEventListener("keydown", (event) => {
-
-    if (event.key === "Escape") {
+    if (event.key === "Escape" && letterOverlay?.classList.contains("active")) {
         closeLetterPopup();
     }
-
 });
 /* =========================================
    BIRTHDAY CAKE - BLOW OUT CANDLES
@@ -207,8 +209,9 @@ const cakeButton = document.getElementById("cakeButton");
 const wishMessage = document.getElementById("wishMessage");
 
 if (cakeButton && cake) {
-
     cakeButton.addEventListener("click", () => {
+
+        if (cake.classList.contains("cake-blown")) return;
 
         cake.classList.add("cake-blown");
 
@@ -218,13 +221,10 @@ if (cakeButton && cake) {
         }
 
         cakeButton.textContent = "WISH MADE! 💕";
-
         cakeButton.disabled = true;
 
         createCelebration();
-
     });
-
 }
 
 
@@ -242,11 +242,8 @@ if ("IntersectionObserver" in window) {
             entries.forEach((entry) => {
 
                 if (entry.isIntersecting) {
-
                     entry.target.classList.add("visible");
-
                     observer.unobserve(entry.target);
-
                 }
 
             });
@@ -280,85 +277,26 @@ document.querySelectorAll('a[href^="#"]').forEach((link) => {
 
         const targetId = link.getAttribute("href");
 
+        if (!targetId || targetId === "#") return;
+
         const target = document.querySelector(targetId);
 
         if (target) {
-
             event.preventDefault();
 
             target.scrollIntoView({
                 behavior: "smooth",
                 block: "start"
             });
-
         }
 
     });
 
 });
 
-/* =====================================
-   LETTER BUTTON - WORKING FIX
-===================================== */
 
-let letterButton = document.getElementById("letterButton");
-let letterOverlay = document.getElementById("letterOverlay");
-let closeLetter = document.getElementById("closeLetter");
-
-// Remove old click handlers
-if (letterButton) {
-    const newButton = letterButton.cloneNode(true);
-    letterButton.replaceWith(newButton);
-    letterButton = newButton;
-}
-
-if (closeLetter) {
-    const newClose = closeLetter.cloneNode(true);
-    closeLetter.replaceWith(newClose);
-    closeLetter = newClose;
-}
-
-if (letterOverlay) {
-    const newOverlay = letterOverlay.cloneNode(true);
-    letterOverlay.replaceWith(newOverlay);
-    letterOverlay = newOverlay;
-}
-
-// Open letter
-if (letterButton && letterOverlay) {
-    letterButton.addEventListener("click", () => {
-        letterOverlay.classList.add("active");
-        document.body.style.overflow = "hidden";
-    });
-}
-
-// Close letter
-if (closeLetter && letterOverlay) {
-    closeLetter.addEventListener("click", () => {
-        letterOverlay.classList.remove("active");
-        document.body.style.overflow = "";
-    });
-}
-
-// Close when clicking outside the letter
-if (letterOverlay) {
-    letterOverlay.addEventListener("click", (event) => {
-        if (event.target === letterOverlay) {
-            letterOverlay.classList.remove("active");
-            document.body.style.overflow = "";
-        }
-    });
-}
-
-// Close using Escape key
-document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && letterOverlay) {
-        letterOverlay.classList.remove("active");
-        document.body.style.overflow = "";
-    }
-});
 /* =========================================
-   END OF BIRTHDAY WEBSITE SCRIPT
+   WEBSITE READY
 ========================================= */
 
 console.log("Abha's birthday website is ready! 🎀💗");
