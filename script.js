@@ -297,7 +297,66 @@ document.querySelectorAll('a[href^="#"]').forEach((link) => {
 
 });
 
+/* =====================================
+   LETTER BUTTON - WORKING FIX
+===================================== */
 
+let letterButton = document.getElementById("letterButton");
+let letterOverlay = document.getElementById("letterOverlay");
+let closeLetter = document.getElementById("closeLetter");
+
+// Remove old click handlers
+if (letterButton) {
+    const newButton = letterButton.cloneNode(true);
+    letterButton.replaceWith(newButton);
+    letterButton = newButton;
+}
+
+if (closeLetter) {
+    const newClose = closeLetter.cloneNode(true);
+    closeLetter.replaceWith(newClose);
+    closeLetter = newClose;
+}
+
+if (letterOverlay) {
+    const newOverlay = letterOverlay.cloneNode(true);
+    letterOverlay.replaceWith(newOverlay);
+    letterOverlay = newOverlay;
+}
+
+// Open letter
+if (letterButton && letterOverlay) {
+    letterButton.addEventListener("click", () => {
+        letterOverlay.classList.add("active");
+        document.body.style.overflow = "hidden";
+    });
+}
+
+// Close letter
+if (closeLetter && letterOverlay) {
+    closeLetter.addEventListener("click", () => {
+        letterOverlay.classList.remove("active");
+        document.body.style.overflow = "";
+    });
+}
+
+// Close when clicking outside the letter
+if (letterOverlay) {
+    letterOverlay.addEventListener("click", (event) => {
+        if (event.target === letterOverlay) {
+            letterOverlay.classList.remove("active");
+            document.body.style.overflow = "";
+        }
+    });
+}
+
+// Close using Escape key
+document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && letterOverlay) {
+        letterOverlay.classList.remove("active");
+        document.body.style.overflow = "";
+    }
+});
 /* =========================================
    END OF BIRTHDAY WEBSITE SCRIPT
 ========================================= */
