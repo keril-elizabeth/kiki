@@ -1228,3 +1228,77 @@ img {
         max-height: calc(100dvh - 24px);
     }
 }
+/* =========================================
+   FINAL LETTER POPUP FIX
+========================================= */
+
+#letterOverlay {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+
+    display: none;
+    align-items: center;
+    justify-content: center;
+
+    padding: 16px;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    background: rgba(30, 10, 18, 0.78);
+    backdrop-filter: blur(8px);
+}
+
+#letterOverlay.active {
+    display: flex;
+}
+
+#letterOverlay .letter-window {
+    position: relative;
+
+    width: min(650px, 100%);
+    max-height: calc(100dvh - 32px);
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+
+    margin: auto;
+    padding: 35px 28px;
+
+    background: var(--paper);
+    border-radius: 12px;
+
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.3);
+}
+
+#letterOverlay .letter-content {
+    width: 100%;
+    overflow-wrap: break-word;
+}
+
+#letterOverlay .close-letter {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+
+    float: right;
+
+    cursor: pointer;
+}
+
+@media (max-width: 600px) {
+    #letterOverlay {
+        padding: 10px;
+        align-items: center;
+    }
+
+    #letterOverlay .letter-window {
+        width: 100%;
+        max-height: calc(100dvh - 20px);
+        padding: 28px 18px;
+    }
+}
